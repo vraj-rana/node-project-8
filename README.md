@@ -4,6 +4,9 @@ A secure, high-fidelity **Admin Panel Dashboard** built with **Node.js**, **Expr
 
 This application maintains the exact logic, flows, schemas, and routes of the reference project, but is redesigned from scratch using a modern, clean Tailwind CSS layout.
 
+# Code Walkthrough
+
+https://drive.google.com/file/d/1Ruu9EFadakZ98hETe4KnOsizI9yDRTON/view?usp=sharing
 ---
 
 ## 🎨 Redesigned Tailwind CSS UI Features
