@@ -1,0 +1,164 @@
+<%- include('partials/authHeader') %>
+<body class="h-full bg-slate-50">
+    <div class="min-h-screen flex">
+        <!-- Sidebar Navigation -->
+        <%- include('partials/aside') %>
+
+        <!-- Main Workspace -->
+        <div class="flex-1 md:pl-64 flex flex-col">
+            <!-- Top bar -->
+            <header class="flex justify-between items-center bg-white border-b border-slate-200 px-6 py-4 sticky top-0 z-10 shadow-sm">
+                <div class="flex items-center space-x-1">
+                    <h1 class="text-xl font-semibold text-slate-800">Dashboard</h1>
+                </div>
+                <!-- Profile dropdown -->
+                <div class="relative" id="profileDropdownWrapper">
+                    <button id="profileDropdownBtn" class="flex items-center space-x-3 text-left focus:outline-none group">
+                        <img src="<%= user.image ? '/' + user.image : '/assets/images/profile/profile-image.png' %>" class="h-9 w-9 rounded-full object-cover border border-slate-200 shadow-sm" alt="Profile">
+                        <div class="hidden sm:block">
+                            <p class="text-sm font-semibold text-slate-700 group-hover:text-indigo-600 transition text-capitalize"><%= user.name %></p>
+                            <p class="text-xs text-slate-400"><%= user.email %></p>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:text-slate-600 transition ml-1 hidden sm:block"></i>
+                    </button>
+                    <!-- Dropdown Panel (hidden by default) -->
+                    <div id="profileDropdown" class="origin-top-right absolute right-0 mt-2 w-48 rounded-lg shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none hidden z-30 transition border border-slate-100">
+                        <a href="/dashboard/profile" class="flex items-center px-4 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 transition">
+                            <i class="fa-solid fa-user mr-3 w-4 text-center"></i> My Profile
+                        </a>
+                        <a href="/auth/change-password" class="flex items-center px-4 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 transition">
+                            <i class="fa-solid fa-key mr-3 w-4 text-center"></i> Change Password
+                        </a>
+                        <hr class="my-1 border-slate-100">
+                        <a href="/auth/logout" class="flex items-center px-4 py-2 text-sm text-rose-600 hover:bg-rose-50 transition">
+                            <i class="fa-solid fa-right-from-bracket mr-3 w-4 text-center"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Page Content -->
+            <main class="flex-1 p-6">
+                <!-- Welcome Banner -->
+                <div class="relative bg-gradient-to-r from-indigo-600 to-indigo-800 rounded-2xl shadow-xl overflow-hidden mb-8">
+                    <!-- Decorative graphics -->
+                    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white via-indigo-200 to-indigo-900 pointer-events-none"></div>
+                    <div class="relative z-10 px-8 py-10 md:py-12 flex flex-col md:flex-row md:items-center md:justify-between">
+                        <div class="text-white max-w-xl">
+                            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">
+                                Welcome back, <span class="text-indigo-200 text-capitalize"><%= user.name %></span>! 👋
+                            </h2>
+                            <p class="mt-3 text-indigo-100 text-base opacity-90 leading-relaxed">
+                                Manage categories and products from your administrative control panel. Keep your store catalog organized and up to date.
+                            </p>
+                            <div class="mt-6 flex flex-wrap gap-3">
+                                <a href="/category/add" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-indigo-700 bg-white hover:bg-indigo-50 focus:outline-none transition shadow-sm font-semibold">
+                                    <i class="fa-solid fa-folder-plus mr-2"></i> Create Category
+                                </a>
+                                <a href="/category/view-Category" class="inline-flex items-center px-4 py-2 border border-indigo-300 text-sm font-medium rounded-lg text-white hover:bg-indigo-700/50 focus:outline-none transition">
+                                    View Categories
+                                </a>
+                            </div>
+                        </div>
+                        <div class="mt-8 md:mt-0 flex-shrink-0 flex justify-center">
+                            <div class="relative">
+                                <img src="<%= user.image ? '/' + user.image : '/assets/images/profile/profile-image.png' %>" class="h-28 w-28 rounded-full object-cover border-4 border-indigo-400/50 shadow-2xl" alt="Avatar">
+                                <span class="absolute bottom-1 right-1 block h-5 w-5 rounded-full ring-2 ring-indigo-600 bg-green-400"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Grid -->
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+                    <!-- Category Stats Card -->
+                    <div class="bg-white overflow-hidden rounded-xl shadow-sm border border-slate-200 p-5 flex items-center space-x-4">
+                        <div class="p-3 rounded-lg bg-indigo-50 text-indigo-600">
+                            <i class="fa-solid fa-folder-open text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-slate-500 truncate">Total Categories</p>
+                            <p class="text-2xl font-bold text-slate-900 mt-0.5"><%= totalCategories %></p>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder View Card (matching original logic/text) -->
+                    <div class="bg-white overflow-hidden rounded-xl shadow-sm border border-slate-200 p-5 flex items-center space-x-4">
+                        <div class="p-3 rounded-lg bg-emerald-50 text-emerald-600">
+                            <i class="fa-solid fa-chart-simple text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-slate-500 truncate">Total Views</p>
+                            <p class="text-2xl font-bold text-slate-900 mt-0.5">1.2K</p>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder Product Card -->
+                    <div class="bg-white overflow-hidden rounded-xl shadow-sm border border-slate-200 p-5 flex items-center space-x-4">
+                        <div class="p-3 rounded-lg bg-cyan-50 text-cyan-600">
+                            <i class="fa-solid fa-box-open text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-slate-500 truncate">Inventory Items</p>
+                            <p class="text-2xl font-bold text-slate-900 mt-0.5">Active</p>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder User Status Card -->
+                    <div class="bg-white overflow-hidden rounded-xl shadow-sm border border-slate-200 p-5 flex items-center space-x-4">
+                        <div class="p-3 rounded-lg bg-rose-50 text-rose-600">
+                            <i class="fa-solid fa-shield text-2xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-slate-500 truncate">System Role</p>
+                            <p class="text-xl font-bold text-slate-950 mt-0.5">Administrator</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities or Quick Links -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4">Quick Navigation</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <a href="/product/add" class="flex items-start p-4 rounded-lg border border-slate-100 hover:border-indigo-100 hover:bg-slate-50/50 transition">
+                            <div class="bg-blue-50 text-blue-600 p-2.5 rounded-lg mr-4">
+                                <i class="fa-solid fa-circle-plus"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">Add New Product</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Add a new item to the store catalog under an existing category.</p>
+                            </div>
+                        </a>
+                        <a href="/product/view-product" class="flex items-start p-4 rounded-lg border border-slate-100 hover:border-indigo-100 hover:bg-slate-50/50 transition">
+                            <div class="bg-purple-50 text-purple-600 p-2.5 rounded-lg mr-4">
+                                <i class="fa-solid fa-boxes-stacked"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">View All Products</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Monitor and search inventory items, prices, descriptions, and categories.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Profile dropdown toggler
+        const profileDropdownBtn = document.getElementById("profileDropdownBtn");
+        const profileDropdown = document.getElementById("profileDropdown");
+
+        if (profileDropdownBtn && profileDropdown) {
+            profileDropdownBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                profileDropdown.classList.toggle("hidden");
+            });
+
+            document.addEventListener("click", () => {
+                profileDropdown.classList.add("hidden");
+            });
+        }
+    </script>
+</body>
+</html>

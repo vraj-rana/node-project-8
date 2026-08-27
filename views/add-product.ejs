@@ -1,0 +1,108 @@
+<%- include('partials/authHeader') %>
+<body class="h-full bg-slate-50">
+    <div class="min-h-screen flex">
+        <!-- Sidebar Navigation -->
+        <%- include('partials/aside') %>
+
+        <!-- Main Workspace -->
+        <div class="flex-1 md:pl-64 flex flex-col">
+            <!-- Top bar -->
+            <header class="flex justify-between items-center bg-white border-b border-slate-200 px-6 py-4 sticky top-0 z-10 shadow-sm">
+                <div>
+                    <h1 class="text-xl font-semibold text-slate-800">Add Product</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm font-medium text-slate-600 hidden sm:block text-capitalize">Hello, <%= user.name %></span>
+                    <img src="<%= user.image ? '/' + user.image : '/assets/images/profile/profile-image.png' %>" class="h-9 w-9 rounded-full object-cover border border-slate-200 shadow-sm" alt="Profile">
+                </div>
+            </header>
+
+            <!-- Main Page Content -->
+            <main class="flex-1 p-6 max-w-4xl mx-auto w-full">
+                <!-- Navigation Breadcrumb -->
+                <div class="flex items-center space-x-2 text-sm text-slate-500 mb-6">
+                    <a href="/dashboard" class="hover:text-indigo-600">Home</a>
+                    <span>/</span>
+                    <a href="/product/view-product" class="hover:text-indigo-600">Products</a>
+                    <span>/</span>
+                    <span class="text-slate-700 font-medium">Add Product</span>
+                </div>
+
+                <!-- Page Header Card -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900">Add New Product</h2>
+                    <p class="text-slate-500 mt-1">Populate details and upload images for a new inventory product.</p>
+                </div>
+
+                <!-- Error Messages -->
+                <% if (errorMsg) { %>
+                    <div class="bg-rose-50 border-l-4 border-rose-500 p-4 rounded-xl mb-6">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i class="fa-solid fa-circle-exclamation text-rose-500"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-rose-700 font-medium">
+                                    <%= errorMsg %>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                <% } %>
+
+                <!-- Add Product Form -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:p-8">
+                    <form action="/product/addProduct" method="POST" enctype="multipart/form-data" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Category Selection -->
+                            <div>
+                                <label for="category" class="block text-sm font-semibold text-slate-700">Product Category</label>
+                                <select name="category" id="category" required class="mt-1 block w-full px-3 py-2 border border-slate-300 bg-white rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-150">
+                                    <option value="" disabled selected>Select a Category</option>
+                                    <% categories.forEach(cat => { %>
+                                        <option value="<%= cat._id %>" class="text-capitalize"><%= cat.categoryName %></option>
+                                    <% }) %>
+                                </select>
+                            </div>
+
+                            <!-- Product Name -->
+                            <div>
+                                <label for="productName" class="block text-sm font-semibold text-slate-700">Product Name</label>
+                                <input type="text" name="productName" id="productName" required placeholder="e.g. Wireless Mouse" class="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-slate-300 placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-150">
+                            </div>
+
+                            <!-- Product Price -->
+                            <div>
+                                <label for="productPrice" class="block text-sm font-semibold text-slate-700">Product Price ($)</label>
+                                <input type="number" name="productPrice" id="productPrice" required min="0" step="0.01" placeholder="e.g. 29.99" class="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-slate-300 placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-150">
+                            </div>
+
+                            <!-- Product Image -->
+                            <div>
+                                <label for="productImage" class="block text-sm font-semibold text-slate-700">Product Image</label>
+                                <input type="file" name="productImage" id="productImage" required class="mt-1 block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer">
+                            </div>
+
+                            <!-- Product Description (Full Width) -->
+                            <div class="md:col-span-2">
+                                <label for="productDescription" class="block text-sm font-semibold text-slate-700">Product Description</label>
+                                <textarea name="productDescription" id="productDescription" rows="4" placeholder="Enter key features, specifications, or details..." class="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-slate-300 placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-150"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="flex space-x-3 pt-4 border-t border-slate-100">
+                            <button type="submit" class="inline-flex justify-center py-2 px-6 border border-transparent text-sm font-semibold rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 shadow-md">
+                                Save Product
+                            </button>
+                            <a href="/product/view-product" class="inline-flex justify-center py-2 px-6 border border-slate-300 text-sm font-semibold rounded-lg text-slate-700 bg-white hover:bg-slate-50 focus:outline-none transition duration-150">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

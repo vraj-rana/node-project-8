@@ -1,0 +1,113 @@
+<%- include('partials/authHeader') %>
+<body class="h-full bg-slate-50">
+    <div class="min-h-screen flex">
+        <!-- Sidebar Navigation -->
+        <%- include('partials/aside') %>
+
+        <!-- Main Workspace -->
+        <div class="flex-1 md:pl-64 flex flex-col">
+            <!-- Top bar -->
+            <header class="flex justify-between items-center bg-white border-b border-slate-200 px-6 py-4 sticky top-0 z-10 shadow-sm">
+                <div>
+                    <h1 class="text-xl font-semibold text-slate-800">Edit Profile</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm font-medium text-slate-600 hidden sm:block text-capitalize">Hello, <%= user.name %></span>
+                    <img src="<%= user.image ? '/' + user.image : '/assets/images/profile/profile-image.png' %>" class="h-9 w-9 rounded-full object-cover border border-slate-200 shadow-sm" alt="Profile">
+                </div>
+            </header>
+
+            <!-- Main Page Content -->
+            <main class="flex-1 p-6 max-w-5xl mx-auto w-full">
+                <!-- Navigation Breadcrumb -->
+                <div class="flex items-center space-x-2 text-sm text-slate-500 mb-6">
+                    <a href="/dashboard" class="hover:text-indigo-600">Home</a>
+                    <span>/</span>
+                    <a href="/dashboard/profile" class="hover:text-indigo-600">Profile</a>
+                    <span>/</span>
+                    <span class="text-slate-700 font-medium">Edit</span>
+                </div>
+
+                <!-- Form Card -->
+                <form action="/dashboard/profile/update" method="POST" enctype="multipart/form-data">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Profile Image Card (Left) -->
+                        <div class="lg:col-span-1 bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col items-center text-center">
+                            <div class="relative mb-4">
+                                <img src="<%= user.image ? '/' + user.image : '/assets/images/profile/profile-image.png' %>" class="h-36 w-36 rounded-full object-cover border-4 border-indigo-50 shadow-md" alt="Avatar" id="avatarPreview">
+                            </div>
+                            <h2 class="text-lg font-bold text-slate-800 text-capitalize"><%= user.name %></h2>
+                            <p class="text-sm text-slate-400 mt-1">Administrator</p>
+                            
+                            <div class="mt-6 w-full text-left">
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Change Avatar</label>
+                                <input type="file" name="image" id="avatarInput" class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Profile Form Fields (Right) -->
+                        <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                            <h3 class="text-lg font-bold text-slate-800 border-b border-slate-100 pb-4">Personal Details</h3>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700">Full Name</label>
+                                    <input type="text" name="name" required value="<%= user.name %>" class="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-slate-300 placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-150">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700">Email Address (Read-only)</label>
+                                    <input type="email" value="<%= user.email %>" disabled class="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-slate-200 bg-slate-55 placeholder-slate-400 text-slate-400 focus:outline-none sm:text-sm cursor-not-allowed">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700">Phone Number</label>
+                                    <input type="text" name="phone" value="<%= user.phone || '' %>" placeholder="+91 9876543210" class="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-slate-300 placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-150">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700">Date of Birth</label>
+                                    <input type="date" name="dob" value="<%= user.dob ? new Date(user.dob).toISOString().split('T')[0] : '' %>" class="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-slate-300 placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-150">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-semibold text-slate-700">Location</label>
+                                    <input type="text" name="location" value="<%= user.location || '' %>" placeholder="Surat, Gujarat, India" class="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-slate-300 placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-150">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-semibold text-slate-700">About Me</label>
+                                    <textarea name="about" rows="4" placeholder="Tell us something about yourself..." class="mt-1 appearance-none rounded-lg relative block w-full px-3 py-2 border border-slate-300 placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm transition duration-150"><%= user.about || '' %></textarea>
+                                </div>
+                            </div>
+
+                            <div class="mt-8 flex space-x-3">
+                                <button type="submit" class="inline-flex justify-center py-2 px-6 border border-transparent text-sm font-semibold rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 shadow-md">
+                                    Save Changes
+                                </button>
+                                <a href="/dashboard/profile" class="inline-flex justify-center py-2 px-6 border border-slate-300 text-sm font-semibold rounded-lg text-slate-700 bg-white hover:bg-slate-50 focus:outline-none transition duration-150">
+                                    Cancel
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Image preview listener
+        const avatarInput = document.getElementById("avatarInput");
+        const avatarPreview = document.getElementById("avatarPreview");
+
+        if (avatarInput && avatarPreview) {
+            avatarInput.addEventListener("change", function () {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        avatarPreview.setAttribute("src", e.target.result);
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
